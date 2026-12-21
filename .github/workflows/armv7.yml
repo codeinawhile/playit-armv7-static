@@ -8,13 +8,12 @@ jobs:
       - name: Instalar cross
         run: cargo install cross --git https://github.com/cross-rs/cross
       - name: Compilar
-        run: cross build --release --target armv7-unknown-linux-musleabihf --bin playit --bin playitd
+        run: cross build --release --target armv7-unknown-linux-musleabihf --bin playitd
       - name: Recoger binarios
         run: |
           mkdir out
-          cp target/armv7-unknown-linux-musleabihf/release/playit out/ || true
-          cp target/armv7-unknown-linux-musleabihf/release/playitd out/ || true
-          file out/* || true
+          cp target/armv7-unknown-linux-musleabihf/release/playitd out/
+          file out/*
       - uses: actions/upload-artifact@v4
         with:
           name: playit-armv7
